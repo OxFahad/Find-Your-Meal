@@ -1,3 +1,4 @@
+
 var allMeals = [];
 
 function searchMeal() {
@@ -59,12 +60,28 @@ function displayMeals(limit) {
     for (var i = 0; i < allMeals.length && i < limit; i++) {
 
         result += `
-            <div class="meal-card">
-                <img src="${allMeals[i].strMealThumb}" width="200">
-                <h3>${allMeals[i].strMeal}</h3>
-                <p>Meal ID: ${allMeals[i].idMeal}</p>
-                <h4>${allMeals[i].strMeal}</h4>
-                <p>${allMeals[i].strInstructions}</p>
+            <div class="col">
+                <div class="card h-100 shadow-sm">
+
+                    <img src="${allMeals[i].strMealThumb}" class="card-img-top" alt="${allMeals[i].strMeal}">
+
+                    <div class="card-body">
+
+                        <h5 class="card-title">${allMeals[i].strMeal}</h5>
+
+                        <p class="card-text">
+                            <strong>Meal ID:</strong> ${allMeals[i].idMeal}
+                        </p>
+
+                        <h6>Cooking Instructions</h6>
+
+                        <p class="card-text">
+                            ${allMeals[i].strInstructions}
+                        </p>
+
+                    </div>
+
+                </div>
             </div>
         `;
 

@@ -114,3 +114,39 @@ footer {
     }
 }
 
+
+.card {
+    border: none;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card-img-top {
+    height: 220px;
+    object-fit: cover;
+}
+
+.card-body {
+    text-align: left;
+}
+
+.card-title {
+    color: #193d2d;
+    font-weight: 600;
+}
+
+.card-text {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #555;
+}
+
+.card h6 {
+    color: #a4652c;
+    margin-top: 15px;
+}
