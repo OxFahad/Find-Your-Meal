@@ -1,3 +1,5 @@
+var allMeals = [];
+
 function searchMeal() {
 
     var mealName = document.getElementById("searchInput").value;
@@ -7,7 +9,31 @@ function searchMeal() {
     fetch(apiURL)
         .then(response => response.json())
         .then(data => {
-            console.log(data);
+
+            allMeals = data.meals;
+
+            var result = "";
+
+            for (var i = 0; i < allMeals.length; i++) {
+
+                result += `
+                    <div class="meal-card">
+                        <img src="${allMeals[i].strMealThumb}" width="200">
+                        <h3>${allMeals[i].strMeal}</h3>
+                        <p>Meal ID: ${allMeals[i].idMeal}</p>
+                    </div>
+                `;
+
+            }
+
+            document.getElementById("mealResults").innerHTML = result;
+
         });
+
+}
+
+function showAllMeals() {
+
+    searchMeal();
 
 }
