@@ -12,18 +12,35 @@ header {
     padding: 20px;
 }
 
-header h1 {
-    margin: 0;
-    font-size: 32px;
-}
-
-header p {
-    margin-bottom: 0;
-}
-
 main {
+    text-align: center;
     min-height: 70vh;
     padding: 20px;
+}
+
+.hero {
+    margin: 30px;
+}
+
+.search-box {
+    margin: 20px;
+}
+
+input {
+    padding: 10px;
+    margin: 5px;
+}
+
+button {
+    background-color: #193d2d;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    cursor: pointer;
+}
+
+.results-section {
+    margin: 30px;
 }
 
 footer {

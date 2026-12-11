@@ -1,29 +1,101 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>MealFinder | Find Your Favourite Meal</title>
+    <title>MealFinder | Discover Delicious Meals</title>
 
     <link rel="stylesheet" href="Final_Prac.css">
 </head>
 
 <body>
 
+    <!-- Website Header -->
     <header>
         <h1>MealFinder</h1>
-        <p>Discover Your Favourite Meals</p>
+        <p>Discover Delicious Meals Around The World</p>
     </header>
 
+
+    <!-- Main Content -->
     <main>
+
+        <!-- Hero Section -->
+        <section class="hero">
+
+            <h2>Find Your Favourite Meal</h2>
+
+            <p>
+                Search and discover delicious recipes
+                from around the world.
+            </p>
+
+        </section>
+
+
+        <!-- Search Section -->
+        <section class="search-section">
+
+            <div class="search-box">
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Enter a meal name..."
+                >
+
+                <input
+                    type="number"
+                    id="resultLimit"
+                    min="1"
+                    value="3"
+                    placeholder="Results"
+                >
+
+                <button onclick="searchMeal()">
+                    Search
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- Results Section -->
+        <section class="results-section">
+
+            <h2>Search Results</h2>
+
+            <div id="mealResults">
+
+            </div>
+
+            <button
+                id="showAllBtn"
+                onclick="showAllMeals()"
+                hidden
+            >
+                SHOW ALL
+            </button>
+
+        </section>
 
     </main>
 
+
+    <!-- Website Footer -->
     <footer>
-        <p>Copyright &copy; 2026 MealFinder. All Rights Reserved.</p>
+
+        <p>
+            Copyright &copy; 2026 MealFinder.
+            All Rights Reserved.
+        </p>
+
     </footer>
+
 
     <script src="Final_Prac.js"></script>
 
