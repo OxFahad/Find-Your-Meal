@@ -2,8 +2,20 @@ var allMeals = [];
 
 function searchMeal() {
 
-    var mealName = document.getElementById("searchInput").value;
+    var mealName = document.getElementById("searchInput").value.trim();
     var resultLimit = parseInt(document.getElementById("resultLimit").value);
+
+    var mealResults = document.getElementById("mealResults");
+    var showAllBtn = document.getElementById("showAllBtn");
+
+    mealResults.innerHTML = "";
+    showAllBtn.hidden = true;
+    allMeals = [];
+
+    if (mealName == "") {
+        mealResults.innerHTML = "<p>Please enter a meal name.</p>";
+        return;
+    }
 
     var apiURL = "https://www.themealdb.com/api/json/v1/1/search.php?s=" + mealName;
 
@@ -12,6 +24,11 @@ function searchMeal() {
         .then(data => {
 
             allMeals = data.meals || [];
+
+            if (allMeals.length == 0) {
+                mealResults.innerHTML = "<p>No meals found. Try another search.</p>";
+                return;
+            }
 
             var result = "";
 
@@ -29,12 +46,10 @@ function searchMeal() {
 
             }
 
-            document.getElementById("mealResults").innerHTML = result;
+            mealResults.innerHTML = result;
 
             if (allMeals.length > resultLimit) {
-                document.getElementById("showAllBtn").hidden = false;
-            } else {
-                document.getElementById("showAllBtn").hidden = true;
+                showAllBtn.hidden = false;
             }
 
         });
@@ -60,7 +75,6 @@ function showAllMeals() {
     }
 
     document.getElementById("mealResults").innerHTML = result;
-
     document.getElementById("showAllBtn").hidden = true;
 
 }
