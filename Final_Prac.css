@@ -57,3 +57,34 @@ footer {
     text-align: center;
     padding: 15px;
 }
+
+
+#mealResults {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.meal-card {
+    background-color: white;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+    text-align: left;
+}
+
+.meal-card img {
+    width: 100%;
+    border-radius: 8px;
+}
+
+.meal-card h3 {
+    color: #193d2d;
+    margin-top: 12px;
+}
+
+.meal-card p {
+    color: #555;
+    line-height: 1.6;
+}
