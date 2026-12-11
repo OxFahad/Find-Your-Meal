@@ -22,6 +22,8 @@ function searchMeal() {
                         <img src="${allMeals[i].strMealThumb}" width="200">
                         <h3>${allMeals[i].strMeal}</h3>
                         <p>Meal ID: ${allMeals[i].idMeal}</p>
+                        <h4>${allMeals[i].strMeal}</h4>
+                        <p>${allMeals[i].strInstructions}</p>
                     </div>
                 `;
 
@@ -50,6 +52,8 @@ function showAllMeals() {
                 <img src="${allMeals[i].strMealThumb}" width="200">
                 <h3>${allMeals[i].strMeal}</h3>
                 <p>Meal ID: ${allMeals[i].idMeal}</p>
+                <h4>${allMeals[i].strMeal}</h4>
+                <p>${allMeals[i].strInstructions}</p>
             </div>
         `;
 
@@ -60,3 +64,4 @@ function showAllMeals() {
     document.getElementById("showAllBtn").hidden = true;
 
 }
+
