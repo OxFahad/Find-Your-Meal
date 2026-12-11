@@ -17,10 +17,22 @@ function searchMeal() {
         return;
     }
 
-    var apiURL = "https://www.themealdb.com/api/json/v1/1/search.php?s=" + mealName;
+    if (isNaN(resultLimit) || resultLimit < 1) {
+        mealResults.innerHTML = "<p>Please enter a valid result number.</p>";
+        return;
+    }
+
+    mealResults.innerHTML = "<p>Loading meals...</p>";
+
+    var apiURL = "https://www.themealdb.com/api/json/v1/1/search.php?s=" + encodeURIComponent(mealName);
 
     fetch(apiURL)
-        .then(response => response.json())
+        .then(response => {
+            if (!response.ok) {
+                throw new Error("API request failed");
+            }
+            return response.json();
+        })
         .then(data => {
 
             allMeals = data.meals || [];
@@ -30,37 +42,21 @@ function searchMeal() {
                 return;
             }
 
-            var result = "";
+            displayMeals(resultLimit);
 
-            for (var i = 0; i < allMeals.length && i < resultLimit; i++) {
-
-                result += `
-                    <div class="meal-card">
-                        <img src="${allMeals[i].strMealThumb}" width="200">
-                        <h3>${allMeals[i].strMeal}</h3>
-                        <p>Meal ID: ${allMeals[i].idMeal}</p>
-                        <h4>${allMeals[i].strMeal}</h4>
-                        <p>${allMeals[i].strInstructions}</p>
-                    </div>
-                `;
-
-            }
-
-            mealResults.innerHTML = result;
-
-            if (allMeals.length > resultLimit) {
-                showAllBtn.hidden = false;
-            }
-
+        })
+        .catch(error => {
+            mealResults.innerHTML = "<p>Something went wrong. Please try again.</p>";
+            console.log(error);
         });
 
 }
 
-function showAllMeals() {
+function displayMeals(limit) {
 
     var result = "";
 
-    for (var i = 0; i < allMeals.length; i++) {
+    for (var i = 0; i < allMeals.length && i < limit; i++) {
 
         result += `
             <div class="meal-card">
@@ -75,7 +71,11 @@ function showAllMeals() {
     }
 
     document.getElementById("mealResults").innerHTML = result;
-    document.getElementById("showAllBtn").hidden = true;
+
+    document.getElementById("showAllBtn").hidden = allMeals.length <= limit;
 
 }
 
+function showAllMeals() {
+    displayMeals(allMeals.length);
+}
