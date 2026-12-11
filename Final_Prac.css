@@ -88,3 +88,29 @@ footer {
     color: #555;
     line-height: 1.6;
 }
+
+@media (max-width: 600px) {
+    .search-box {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .search-box input,
+    .search-box button {
+        width: 100%;
+        margin: 5px 0;
+    }
+
+    .meal-card {
+        width: 100%;
+    }
+
+    .meal-card img {
+        width: 100%;
+    }
+
+    main {
+        padding: 15px;
+    }
+}
+

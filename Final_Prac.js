@@ -79,3 +79,9 @@ function displayMeals(limit) {
 function showAllMeals() {
     displayMeals(allMeals.length);
 }
+
+document.getElementById("searchInput").addEventListener("keypress", function(event) {
+    if (event.key === "Enter") {
+        searchMeal();
+    }
+});
